@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Connexion TikTok</title>
+  <title>TikTok Login</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
   <style>
@@ -18,11 +18,12 @@
   <header class="barre"></header>
   <main>
     <p><a href="index.html">← OUF Live</a></p>
-    <h1>Connexion TikTok</h1>
-    <div id="resultat"><p>Cette page reçoit le code d'autorisation après la connexion de ton compte TikTok à OUF Live Studio.</p></div>
+    <h1>Connexion TikTok · TikTok Login</h1>
+    <div id="resultat"><p>Cette page reçoit le code d'autorisation après la connexion de ton compte TikTok à OUF Live Studio.</p>
+      <p lang="en">This page receives the authorization code after the OUF Live TikTok account is connected to OUF Live Studio (the OUF Live team's internal tool). The code stays in this browser and is not sent anywhere.</p></div>
   </main>
   <footer>
-    <a href="confidentialite.html">Règles de confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a> · © 2026 OUF Live
+    <a href="confidentialite.html">Règles de confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a> · <a href="confidentialite.html#en">Privacy Policy</a> · <a href="conditions.html#en">Terms of Service</a> · © 2026 OUF Live
   </footer>
   <script>
     // Affiche le code renvoyé par TikTok. Rien n'est envoyé nulle part : tout reste dans ce navigateur.
@@ -35,7 +36,7 @@
       return el;
     };
     if (p.get('error')) {
-      zone.replaceChildren(texte('p', 'La connexion a échoué : ' + (p.get('error_description') || p.get('error')), 'erreur'));
+      zone.replaceChildren(texte('p', 'La connexion a échoué / Login failed: ' + (p.get('error_description') || p.get('error')), 'erreur'));
     } else if (p.get('code')) {
       const code = p.get('code');
       const bouton = texte('button', 'Copier le code');
@@ -44,7 +45,7 @@
         catch (e) { bouton.textContent = 'Sélectionne le code et copie-le'; }
       };
       zone.replaceChildren(
-        texte('p', 'Compte TikTok autorisé ✓', 'ok'),
+        texte('p', 'Compte TikTok autorisé ✓ / TikTok account authorized ✓', 'ok'),
         texte('p', 'Copie ce code et colle-le dans le script de connexion, dans les 5 minutes (il expire vite) :'),
         texte('div', code, 'code'),
         bouton
